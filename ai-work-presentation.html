@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI, Work, and Institutions — Workshop Presentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121a;
+            --accent: #7dd3fc;
+            --accent-dim: #38bdf8;
+            --accent-glow: rgba(125, 211, 252, 0.15);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #1e293b;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --danger: #f87171;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 18px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.25rem;
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+            background: var(--accent-glow);
+        }
+
+        /* Slide sections */
+        .slide {
+            min-height: 100vh;
+            padding: 8rem 2rem 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Title slide */
+        .slide-title {
+            text-align: center;
+            padding-top: 0;
+        }
+
+        .slide-title .meta {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 2rem;
+        }
+
+        .slide-title h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slide-title .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        .position-badge {
+            display: inline-block;
+            background: var(--accent-glow);
+            border: 1px solid var(--accent-dim);
+            color: var(--accent);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Section headers */
+        .section-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        .slide h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+        }
+
+        .slide h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        /* Core thesis block */
+        .thesis-block {
+            background: linear-gradient(135deg, var(--bg-card) 0%, rgba(18, 18, 26, 0.5) 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 3rem;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .thesis-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+
+        .thesis-block .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .thesis-block blockquote {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            font-style: italic;
+            line-height: 1.4;
+            color: var(--text-primary);
+        }
+
+        .thesis-block blockquote strong {
+            color: var(--accent);
+            font-style: normal;
+        }
+
+        /* Content cards */
+        .content-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .content-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .content-card h4::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* Bullet points */
+        .points {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .points li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+        }
+
+        .points li:last-child {
+            border-bottom: none;
+        }
+
+        .points li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .points li strong {
+            color: var(--text-primary);
+        }
+
+        /* Evidence block */
+        .evidence {
+            background: rgba(125, 211, 252, 0.05);
+            border-left: 3px solid var(--accent);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .evidence-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+
+        .evidence ul {
+            list-style: none;
+        }
+
+        .evidence li {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            padding: 0.4rem 0;
+        }
+
+        .evidence li::before {
+            content: '•';
+            color: var(--accent-dim);
+            margin-right: 0.75rem;
+        }
+
+        /* Two paths layout */
+        .two-paths {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .path-card {
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .path-card.transform {
+            background: linear-gradient(135deg, rgba(74, 222, 128, 0.1) 0%, transparent 100%);
+            border-color: rgba(74, 222, 128, 0.3);
+        }
+
+        .path-card.decline {
+            background: linear-gradient(135deg, rgba(248, 113, 113, 0.1) 0%, transparent 100%);
+            border-color: rgba(248, 113, 113, 0.3);
+        }
+
+        .path-card .icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .path-card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .path-card.transform h4 { color: var(--success); }
+        .path-card.decline h4 { color: var(--danger); }
+
+        .path-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        /* Takeaways section */
+        .takeaways {
+            margin-top: 3rem;
+        }
+
+        .takeaway {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 1rem 0;
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.25rem;
+            font-style: italic;
+            color: var(--text-primary);
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .takeaway::before {
+            content: '"';
+            position: absolute;
+            left: 1rem;
+            top: 1rem;
+            font-size: 3rem;
+            color: var(--accent);
+            opacity: 0.5;
+            line-height: 1;
+        }
+
+        /* Highlight emphasis */
+        .highlight {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .em-box {
+            display: inline-block;
+            background: var(--accent-glow);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            color: var(--accent);
+        }
+
+        /* Slide divider */
+        .slide-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 2rem 0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+        }
+
+        footer .event {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide > * {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .slide {
+                padding: 6rem 1.5rem 3rem;
+            }
+            
+            .thesis-block {
+                padding: 2rem 1.5rem;
+            }
+            
+            .two-paths {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">AI & Work</div>
+    <ul>
+        <li><a href="#title">Title</a></li>
+        <li><a href="#thesis">Thesis</a></li>
+        <li><a href="#gap">1. Belief Gap</a></li>
+        <li><a href="#time">2. Time Surplus</a></li>
+        <li><a href="#innovation">3. Innovation</a></li>
+        <li><a href="#evaluation">4. Evaluation</a></li>
+        <li><a href="#takeaways">Takeaways</a></li>
+    </ul>
+</nav>
+
+<!-- TITLE SLIDE -->
+<section id="title" class="slide slide-title">
+    <div class="meta">Space & Artificial Intelligence for Sustainability Workshop · Jan 8, 2026</div>
+    <h1>AI, Work, and Institutions</h1>
+    <p class="subtitle">Tomorrow: Innovation in Space, AI & Sustainability<br>
+    <em>The near-term transformation of work</em></p>
+    <div class="position-badge">AI is underhyped. The bottleneck is organizational, not technological.</div>
+</section>
+
+<!-- THESIS SLIDE -->
+<section id="thesis" class="slide">
+    <div class="section-number">00 / CORE THESIS</div>
+    <h2>The Problem Isn't Hype</h2>
+    
+    <div class="thesis-block">
+        <div class="label">Core Thesis</div>
+        <blockquote>
+            AI is a <strong>bullet train</strong>.<br>
+            The problem isn't hype — it's that most organizations are still <strong>standing on the platform</strong>.
+        </blockquote>
+    </div>
+</section>
+
+<!-- SECTION 1: BELIEF-ACTION GAP -->
+<section id="gap" class="slide">
+    <div class="section-number">01 / THE GAP</div>
+    <h2>The Belief–Action Gap Is the Real Story</h2>
+    
+    <ul class="points">
+        <li>Large majorities of leaders say AI <strong>will</strong> impact jobs soon</li>
+        <li>Far fewer can point to <strong>concrete workflow transformation today</strong></li>
+        <li>This gap is not about tools, data, or models</li>
+    </ul>
+    
+    <div class="content-card">
+        <h4>It is a leadership and execution gap</h4>
+        <p style="color: var(--text-secondary);">
+            Organizations have access to the technology. They understand the potential. 
+            What they lack is the institutional capacity to transform how work actually gets done.
+        </p>
+    </div>
+    
+    <div class="evidence">
+        <div class="evidence-label">Relevant Predictions & Evidence</div>
+        <ul>
+            <li><strong>McKinsey (2023, 2025):</strong> Enormous potential value, but few firms reach maturity or scale</li>
+            <li><strong>Forrester (2025):</strong> Rising CFO pressure due to weak P&L impact</li>
+            <li><strong>Stanford HAI (Dec 2025):</strong> 2026 marks shift from <em>evangelism</em> to <em>evaluation</em></li>
+        </ul>
+    </div>
+</section>
+
+<!-- SECTION 2: TIME SURPLUS -->
+<section id="time" class="slide">
+    <div class="section-number">02 / TIME ALLOCATION</div>
+    <h2>Time Surplus Is Already Here — Allocation Is the Strategy</h2>
+    
+    <ul class="points">
+        <li>Credible studies show <strong>significant time savings</strong> in knowledge work</li>
+        <li>The real question is not <em>"Does AI work?"</em></li>
+    </ul>
+    
+    <div class="thesis-block" style="margin: 2rem 0;">
+        <blockquote style="font-size: 1.5rem;">
+            What are organizations doing with <strong>reclaimed time</strong>?
+        </blockquote>
+    </div>
+    
+    <h3>Two Paths</h3>
+    <div class="two-paths">
+        <div class="path-card transform">
+            <div class="icon">🚀</div>
+            <h4>Transformation</h4>
+            <p>Invest surplus time in hard, previously impossible problems</p>
+        </div>
+        <div class="path-card decline">
+            <div class="icon">📉</div>
+            <h4>Managed Decline</h4>
+            <p>Use it to reduce headcount or add meetings</p>
+        </div>
+    </div>
+    
+    <div class="evidence">
+        <div class="evidence-label">Relevant Predictions & Evidence</div>
+        <ul>
+            <li><strong>McKinsey (2023):</strong> Impact primarily through task reconfiguration</li>
+            <li><strong>IMF (2024):</strong> Outcomes depend on complementarity, not automation alone</li>
+        </ul>
+    </div>
+</section>
+
+<!-- SECTION 3: INNOVATION -->
+<section id="innovation" class="slide">
+    <div class="section-number">03 / INNOVATION PARADOX</div>
+    <h2>"More Innovative" Often Means "More Average, Faster"</h2>
+    
+    <ul class="points">
+        <li>Many leaders report <strong>increased innovation</strong></li>
+        <li>Empirical research shows a more nuanced picture</li>
+    </ul>
+    
+    <div class="content-card">
+        <h4>What the research actually shows</h4>
+        <ul class="points" style="margin: 0;">
+            <li>AI <strong>reduces bad ideas</strong> — raising the floor</li>
+            <li>AI also <strong>reduces extreme novelty</strong> — unless used differently</li>
+            <li>Creativity improves only when AI is treated as a <span class="em-box">teammate</span>, not a tool</li>
+        </ul>
+    </div>
+    
+    <p style="color: var(--text-secondary); margin-top: 1.5rem;">
+        The difference: <strong>multi-turn, adversarial, reflective use</strong> — not one-shot prompting.
+    </p>
+    
+    <div class="evidence">
+        <div class="evidence-label">Relevant Predictions & Evidence</div>
+        <ul>
+            <li><strong>Stanford research (2024–2025):</strong> Growing focus on <em>how</em> AI is used, not just <em>whether</em></li>
+            <li><strong>Stanford HAI (2025):</strong> Utility and rigor replace speculative promise</li>
+        </ul>
+    </div>
+</section>
+
+<!-- SECTION 4: EVALUATION -->
+<section id="evaluation" class="slide">
+    <div class="section-number">04 / THE LIMITS OF MEASUREMENT</div>
+    <h2>Evaluation Is Necessary — But Insufficient</h2>
+    
+    <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+        2026 is clearly moving toward benchmarks, ROI metrics, and dashboards. This is progress. But it's not enough.
+    </p>
+    
+    <div class="content-card" style="border-color: var(--warning); background: rgba(251, 191, 36, 0.05);">
+        <h4 style="color: var(--warning);">⚠️ The Risk</h4>
+        <ul class="points" style="margin: 0;">
+            <li>Evaluation without <strong>redesign</strong> is insufficient</li>
+            <li>Measuring AI use ≠ transforming work</li>
+            <li><strong>Dashboards can legitimize stagnation</strong></li>
+        </ul>
+    </div>
+    
+    <p style="color: var(--text-secondary); margin-top: 2rem;">
+        The organizations that win won't just measure AI adoption — they'll use measurement to drive 
+        fundamental changes in how work is structured, delegated, and evaluated.
+    </p>
+</section>
+
+<!-- TAKEAWAYS SLIDE -->
+<section id="takeaways" class="slide">
+    <div class="section-number">05 / KEY MESSAGES</div>
+    <h2>One-Line Takeaways</h2>
+    
+    <div class="takeaways">
+        <div class="takeaway">
+            AI didn't fail expectations — <strong>organizations failed absorption</strong>.
+        </div>
+        
+        <div class="takeaway">
+            The shift from evangelism to evaluation is real, but <strong>evaluation alone doesn't create impact</strong>.
+        </div>
+        
+        <div class="takeaway">
+            AI is not disrupting jobs first; it's disrupting <strong>institutions that were never designed for this level of intelligence</strong>.
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="event">Space & Artificial Intelligence for Sustainability Workshop</div>
+    <div>January 8, 2026</div>
+</footer>
+
+<script>
+    // Smooth scroll for nav links
+    document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    // Highlight current section in nav
+    const sections = document.querySelectorAll('.slide');
+    const navLinks = document.querySelectorAll('nav a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (scrollY >= sectionTop - 200) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.style.color = '';
+            link.style.background = '';
+            if (link.getAttribute('href') === '#' + current) {
+                link.style.color = 'var(--accent)';
+                link.style.background = 'var(--accent-glow)';
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
