@@ -37,7 +37,6 @@ The CSS uses custom properties defined in `:root` for colors, spacing, and typog
 
 ## Content Guidelines
 
-- The course uses "conversational clustering" as a running example throughout
 - Anti-patterns gallery shows real methodological failures
 - Key concept: "How would I know if I'm fooling myself?"
 - Student presentations follow a strict 4-slide format: Problem, Scope, Definition of Done, Data & Experiments
