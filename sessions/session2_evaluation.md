@@ -174,12 +174,12 @@ Extrinsic metrics are:
 
 ---
 
-### Breakout Exercise (15 min)
+→ **Run Breakout 3: "Evaluation Swap"** (30 min)
+See `breakouts/03_evaluation_swap.md` for full materials and facilitation guide.
 
-For conversational clustering, design:
-1. An intrinsic evaluation (what metric? what does it assume?)
-2. An extrinsic evaluation (what downstream task? what would you measure?)
-3. How would the results differ? What would each tell you?
+Groups design an evaluation plan (metric, ground truth, baselines, success criterion), then swap with a partner group who tries to break it — finding a trivially simple system that would "pass" the evaluation without being useful. Teaches adversarial thinking about evaluation design.
+
+With 65 students: 8 pre-assigned swap pairs, parallel exchanges, instructor samples 2-3 best attacks for the full class.
 
 ---
 
@@ -263,6 +263,15 @@ Implementation: [How exactly will you implement it?]
 Fair comparison: [What will you do to ensure fairness?]
 Expected outcome: [What do you predict, and why?]
 ```
+
+---
+
+→ **Run Breakout 4: "The Baseline Auction"** (20 min)
+See `breakouts/04_the_baseline_auction.md` for full materials and facilitation guide.
+
+Groups act as reviewers for a paper with weak baselines. Each group proposes the one missing baseline that would most threaten or validate the paper's claims. Instructor reveals pre-prepared results — the punchline: off-the-shelf Sentence-BERT + K-means beats the paper's "novel" method. A single well-chosen baseline demolishes the entire contribution.
+
+With 65 students: collect 16 bids, cluster them by category on the board ("7 groups proposed Sentence-BERT..."), then reveal.
 
 ---
 

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breakout 2: Scope &amp; MVP — Research Methodology</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/breakout.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        .breakout-hero {
+            background: linear-gradient(135deg, #4a1a2e 0%, #6b2d3e 50%, #8e3a4a 100%);
+        }
+
+        .assumption-card {
+            background: white;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-2xl);
+            margin: var(--space-xl) 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        .assumption-card-header {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-primary-dark);
+            margin-bottom: var(--space-xl);
+            padding-bottom: var(--space-md);
+            border-bottom: 2px solid var(--color-border-light);
+        }
+
+        .assumption-field {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: var(--space-sm) var(--space-lg);
+            margin: var(--space-md) 0;
+            align-items: start;
+        }
+
+        .assumption-field-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--color-primary-dark);
+            padding-top: var(--space-xs);
+        }
+
+        .assumption-field-input {
+            border-bottom: 1px dashed var(--color-border);
+            min-height: 1.8em;
+            color: var(--color-text-muted);
+            font-style: italic;
+            font-size: 0.9rem;
+            padding: var(--space-xs) 0;
+        }
+
+        .assumption-field-input.tall {
+            min-height: 3em;
+        }
+
+        .assumption-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--space-lg) 0;
+        }
+
+        .assumption-table th {
+            background: var(--color-bg-alt);
+            padding: var(--space-sm) var(--space-md);
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-muted);
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .assumption-table td {
+            padding: var(--space-sm) var(--space-md);
+            border-bottom: 1px dashed var(--color-border);
+            min-height: 1.8em;
+            font-size: 0.9rem;
+        }
+
+        .scope-divider {
+            text-align: center;
+            margin: var(--space-2xl) 0;
+            color: var(--color-text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .scope-divider::before,
+        .scope-divider::after {
+            content: '';
+            display: inline-block;
+            width: 80px;
+            height: 1px;
+            background: var(--color-border);
+            vertical-align: middle;
+            margin: 0 var(--space-md);
+        }
+
+        @media (max-width: 900px) {
+            .assumption-field {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">Research Methodology</a>
+            <ul class="nav-links">
+                <li><a href="../index.html#overview">Overview</a></li>
+                <li class="nav-dropdown"><a href="../session1.html">Session 1</a><ul class="nav-dropdown-menu"><li><a href="01_from_needs.html">Breakout 1: From Needs</a></li><li><a href="02_hypothesis_autopsy.html">Breakout 2: Scope &amp; MVP</a></li><li><a href="03_evaluation_swap.html">Breakout 3: Evaluation Design</a></li></ul></li>
+                <li><a href="../session2.html">Session 2</a></li>
+                <li><a href="../session3.html">Session 3</a></li>
+                <li><a href="../resources.html">Resources</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="breakout-hero">
+        <div class="breakout-hero-content">
+            <span class="breakout-hero-label">Session 1 &middot; Breakout 2</span>
+            <h1>Scope &amp; MVP</h1>
+            <p class="breakout-hero-subtitle">
+                Take your research question from Breakout 1 and make it concrete. What are you assuming? What's the smallest useful thing you could actually build and test?
+            </p>
+            <div class="breakout-hero-meta">
+                <span><strong>20 min</strong> total</span>
+                <span><strong>Same pairs</strong> as Breakout 1</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- SETUP -->
+        <section class="phase" id="setup">
+            <div class="container">
+                <div class="phase-header">
+                    <span class="phase-tag setup">Setup</span>
+                    <h2 class="phase-title">From Questions to Commitments</h2>
+                    <span class="phase-duration">2 min</span>
+                </div>
+
+                <div class="say-this">
+                    You have a research question from Breakout 1. Right now it's aspirational &mdash; it describes what you'd <em>like</em> to know. Your job now: turn it into something you could actually execute. That means stating your assumptions out loud, drawing boundaries, and defining the smallest experiment that would tell you if you're on the right track.
+                </div>
+
+                <details class="instructor-notes">
+                    <summary></summary>
+                    <div class="notes-content">
+                        <ul>
+                            <li>Students often resist scoping down &mdash; it feels like giving up ambition. Reframe: "Scoping is not shrinking. It's choosing what to prove first."</li>
+                            <li>The MVP is not a product. It's the smallest experiment that would give you evidence for or against your research direction.</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- PHASE 1: ASSUMPTIONS -->
+        <section class="phase" id="assumptions">
+            <div class="container">
+                <div class="phase-header">
+                    <span class="phase-tag work">Phase 1</span>
+                    <h2 class="phase-title">Surface Your Assumptions</h2>
+                    <span class="phase-duration">8 min</span>
+                </div>
+
+                <div class="say-this">
+                    Every research question hides assumptions. If you don't name them, they become invisible risks. Go through your research question and list everything you're taking for granted.
+                </div>
+
+                <div class="assumption-card">
+                    <div class="assumption-card-header">Assumption Audit</div>
+
+                    <div class="assumption-field">
+                        <span class="assumption-field-label">Research question</span>
+                        <div class="assumption-field-input tall">(from Breakout 1)</div>
+                    </div>
+
+                    <table class="assumption-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40%;">Assumption</th>
+                                <th style="width: 30%;">What if it's wrong?</th>
+                                <th style="width: 30%;">How would you check?</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td></td><td></td><td></td></tr>
+                            <tr><td></td><td></td><td></td></tr>
+                            <tr><td></td><td></td><td></td></tr>
+                            <tr><td></td><td></td><td></td></tr>
+                            <tr><td></td><td></td><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <details class="instructor-notes">
+                    <summary></summary>
+                    <div class="notes-content">
+                        <ul>
+                            <li>Push for the "what if it's wrong" column &mdash; that's where the learning happens. If an assumption being wrong wouldn't change anything, it's not a real assumption.</li>
+                            <li>If a pair lists fewer than 3 assumptions, they're not looking hard enough. Ask: "What about the data? The labels? The evaluation?"</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- PHASE 2: SCOPE & MVP -->
+        <section class="phase" id="mvp">
+            <div class="container">
+                <div class="phase-header">
+                    <span class="phase-tag scope">Phase 2</span>
+                    <h2 class="phase-title">Define Your MVP</h2>
+                    <span class="phase-duration">8 min</span>
+                </div>
+
+                <div class="say-this">
+                    Now scope it down. What's the smallest experiment you could run &mdash; in two weeks, with the data you have &mdash; that would tell you whether this direction is worth pursuing? Not the full system. Not the paper. The first thing you'd try.
+                </div>
+
+                <div class="assumption-card">
+                    <div class="assumption-card-header">MVP Definition</div>
+
+                    <div class="assumption-field">
+                        <span class="assumption-field-label">In scope</span>
+                        <div class="assumption-field-input tall"></div>
+                    </div>
+                    <div class="assumption-field">
+                        <span class="assumption-field-label">Out of scope</span>
+                        <div class="assumption-field-input tall"></div>
+                    </div>
+                    <div class="assumption-field">
+                        <span class="assumption-field-label">Data subset</span>
+                        <div class="assumption-field-input">"Which slice of the data? How much? Why that slice?"</div>
+                    </div>
+                    <div class="assumption-field">
+                        <span class="assumption-field-label">Simplest method</span>
+                        <div class="assumption-field-input">"What's the dumbest thing that could work?"</div>
+                    </div>
+                    <div class="assumption-field">
+                        <span class="assumption-field-label">Success signal</span>
+                        <div class="assumption-field-input">"What result would make you keep going? What would make you stop?"</div>
+                    </div>
+                    <div class="assumption-field">
+                        <span class="assumption-field-label">Timeline</span>
+                        <div class="assumption-field-input">"Can you do this in 2 weeks? If not, scope smaller."</div>
+                    </div>
+                </div>
+
+                <details class="instructor-notes">
+                    <summary></summary>
+                    <div class="notes-content">
+                        <ul>
+                            <li>"What's the dumbest thing that could work?" is the key question. If K-means on TF-IDF already solves the problem, there's no research question.</li>
+                            <li>Good MVPs sound boring: "Run K-means on 500 conversations with 3 different embeddings and have 2 people judge if the clusters make sense." That's two weeks of work and it tells you a lot.</li>
+                            <li>If a pair's MVP is "build a deep learning pipeline" &mdash; push back: "What do you need to know <em>before</em> you build that?"</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- SYNTHESIS -->
+        <section class="phase" id="synthesis">
+            <div class="container">
+                <div class="phase-header">
+                    <span class="phase-tag synthesis">Synthesis</span>
+                    <h2 class="phase-title">Share</h2>
+                    <span class="phase-duration">2 min</span>
+                </div>
+
+                <div class="say-this">
+                    Let's hear from 2&ndash;3 pairs. Read us your MVP &mdash; just the "simplest method" and the "success signal." We'll see if the rest of the room thinks it's actually achievable in two weeks.
+                </div>
+
+                <details class="instructor-notes">
+                    <summary></summary>
+                    <div class="notes-content">
+                        <ul>
+                            <li>Pick pairs whose MVPs are at different ambition levels &mdash; one that's well-scoped and one that's still too big. Let the room see the contrast.</li>
+                            <li>Ask the class: "Could they do this in two weeks? What would you cut?"</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- BREAKOUT NAV -->
+        <nav class="breakout-nav">
+            <div class="container">
+                <a href="01_from_needs.html">
+                    &larr; Back: From Needs
+                </a>
+                <a href="03_evaluation_swap.html">
+                    Next: Evaluation Swap &rarr;
+                </a>
+            </div>
+        </nav>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Research Methodology &middot; PhD Course &middot; University of Trento</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

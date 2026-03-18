@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breakout 2: Scope It Down — Research Methodology</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/breakout.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">Research Methodology</a>
+            <ul class="nav-links">
+                <li><a href="../index.html#overview">Overview</a></li>
+                <li class="nav-dropdown"><a href="../session1.html">Session 1</a><ul class="nav-dropdown-menu"><li><a href="01_from_needs.html">Breakout 1: From Needs</a></li><li><a href="02_hypothesis_autopsy.html">Breakout 2: Scope &amp; MVP</a></li><li><a href="03_evaluation_swap.html">Breakout 3: Evaluation Design</a></li></ul></li>
+                <li><a href="../session2.html">Session 2</a></li>
+                <li><a href="../session3.html">Session 3</a></li>
+                <li><a href="../resources.html">Resources</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="breakout-hero">
+        <div class="breakout-hero-content">
+            <span class="breakout-hero-label">Session 1 &middot; Breakout 2</span>
+            <h1>Scope It Down</h1>
+            <p class="breakout-hero-subtitle">
+                Is there a smaller question you can answer in three months? Or three weeks?
+                Now take your research questions and make them manageable &mdash; without making them trivial.
+            </p>
+            <div class="breakout-hero-meta">
+                <span><strong>10 min</strong> this phase</span>
+                <span><strong>Same groups</strong> as Part 1</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- STAKEHOLDER REFERENCE -->
+        <section class="phase" id="reference">
+            <div class="container">
+                <details class="reference-panel">
+                    <summary>Stakeholder reference (click to expand)</summary>
+                    <div class="reference-content">
+                        <div class="role-cards-grid">
+                            <div class="role-card">
+                                <div class="role-card-label">Stakeholder A</div>
+                                <h3>Dana Chen</h3>
+                                <div class="role-card-title">VP of Support Operations</div>
+                                <div class="role-card-quote">
+                                    "My agents spend 40% of their time just figuring out what the problem is before they can start helping. We have 50 agents handling 200 tickets/day. If I could auto-route tickets to the right specialist, I'd save $2M/year. I don't care how you do it &mdash; I need tickets going to the right person within 30 seconds."
+                                </div>
+                                <div class="role-card-metric">
+                                    <strong>Success:</strong> Faster resolution, fewer transfers between agents.
+                                </div>
+                            </div>
+                            <div class="role-card">
+                                <div class="role-card-label">Stakeholder B</div>
+                                <h3>Marco Silva</h3>
+                                <div class="role-card-title">Head of Product</div>
+                                <div class="role-card-quote">
+                                    "I have no idea what our users actually struggle with. Product decisions are based on gut feel and whoever shouts loudest in the Slack channel. I need a systematic way to understand: what are the top pain points? Are they changing over time? When we ship a fix, does the conversation pattern actually change?"
+                                </div>
+                                <div class="role-card-metric">
+                                    <strong>Success:</strong> "I can point to data when I prioritize the roadmap."
+                                </div>
+                            </div>
+                            <div class="role-card">
+                                <div class="role-card-label">Stakeholder C</div>
+                                <h3>Priya Kapoor</h3>
+                                <div class="role-card-title">Chief Risk Officer</div>
+                                <div class="role-card-quote">
+                                    "Last quarter we had a billing bug that affected 2,000 users. Tickets started trickling in on Monday, but we didn't notice until Thursday when it hit social media. By then we had 500 angry public posts. I need an early warning system. I need to know when a NEW type of problem is emerging before it becomes a crisis."
+                                </div>
+                                <div class="role-card-metric">
+                                    <strong>Success:</strong> Detect emerging issues at least 48 hours before they escalate.
+                                </div>
+                            </div>
+                            <div class="role-card">
+                                <div class="role-card-label">Stakeholder D</div>
+                                <h3>Alex Novak</h3>
+                                <div class="role-card-title">ML Research Lead</div>
+                                <div class="role-card-quote">
+                                    "I'm interested in whether current embedding models actually capture the pragmatic structure of multi-turn conversations, or whether they just encode surface lexical features. Conversations have structure that single sentences don't &mdash; turn-taking, topic drift, resolution patterns. I want to understand what clustering reveals about representation quality. Publication is the goal."
+                                </div>
+                                <div class="role-card-metric">
+                                    <strong>Success:</strong> Novel finding about conversation representations, publishable at a top NLP venue.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- PHASE 2: SCOPE IT DOWN -->
+        <section class="phase" id="scope">
+            <div class="container">
+                <div class="phase-header">
+                    <span class="phase-tag scope">Work</span>
+                    <h2 class="phase-title">Scope It Down</h2>
+                </div>
+
+                <div class="say-this">
+                    Now take each of your research questions and make it <em>manageable</em> &mdash; without making it trivial. What are you assuming? What's in scope, what's out? What's the simplest version that would still be useful?
+                </div>
+
+                <p class="phase-instructions">
+                    For each of your research questions, write down:
+                </p>
+
+                <div class="nudge-box" style="background: linear-gradient(135deg, #1a7a42 0%, #27ae60 100%);">
+                    <h3>For each of your research questions, answer:</h3>
+                    <ul>
+                        <li><strong>Assumptions</strong> &mdash; "What are we taking for granted?" (e.g., that the conversation text is enough, that categories are stable, that 500 labels is sufficient)</li>
+                        <li><strong>Boundaries</strong> &mdash; "What's in scope and what's out?" (e.g., English only? Only resolved tickets? Only the last 6 months?)</li>
+                        <li><strong>Minimum viable version</strong> &mdash; "What's the simplest study that would still be useful to this person?" Not the full system &mdash; the smallest thing you could deliver in a month that moves the needle.</li>
+                        <li><strong>Similar problems &amp; SOTA</strong> &mdash; "Who else has faced a similar problem?" Look beyond the obvious &mdash; sometimes the state of the art comes from an unexpected field. How would you find it? What would you search for?</li>
+                    </ul>
+                </div>
+
+                <details class="instructor-notes">
+                    <summary></summary>
+                    <div class="notes-content">
+                        <ul>
+                            <li>This is where students learn that "every assumption you don't state is a hidden risk." Push groups to be explicit: "You said you'd cluster by topic &mdash; you're assuming topics are discrete. Are they?"</li>
+                            <li>The minimum viable version is key. If they say "build an end-to-end routing system" &mdash; push: "That's a product. What's the <em>research</em> question you'd answer first?" A good MVP might be: "Can we beat random routing on a 500-ticket sample using only conversation embeddings?"</li>
+                            <li>Notice which stakeholders are easier to scope (Dana, Priya) vs. harder (Marco, Alex). Alex's question is especially hard to scope because it's exploratory &mdash; "understand representation quality" has no natural boundary.</li>
+                            <li>If groups are fast, ask: "Which of your four questions is most answerable in three months? Which is least? Why?"</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- BREAKOUT NAV -->
+        <nav class="breakout-nav">
+            <div class="container">
+                <a href="01_from_needs.html">
+                    &larr; Previous: Research Questions
+                </a>
+                <div></div>
+            </div>
+        </nav>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Research Methodology &middot; PhD Course &middot; University of Trento</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

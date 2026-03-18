@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 1: Problem Framing & Hypotheses — Research Methodology</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        .session-hero {
+            background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 50%, var(--color-primary-light) 100%);
+            color: white;
+            padding: calc(var(--space-4xl) + 70px) 0 var(--space-3xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .session-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(201, 85, 61, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .session-hero-content {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 var(--space-xl);
+            position: relative;
+            z-index: 1;
+        }
+
+        .session-hero h1 {
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: var(--space-md);
+            line-height: 1.15;
+        }
+
+        .session-hero-label {
+            display: inline-block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-accent-light);
+            margin-bottom: var(--space-md);
+            padding: var(--space-sm) var(--space-md);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+        }
+
+        .session-hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            line-height: 1.7;
+            margin-bottom: var(--space-lg);
+        }
+
+        .session-hero-meta {
+            display: flex;
+            gap: var(--space-xl);
+            align-items: center;
+            margin-top: var(--space-lg);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: 1.05rem;
+            opacity: 0.95;
+        }
+
+        .meta-item strong {
+            color: var(--color-accent-light);
+        }
+
+        /* Session flow */
+        .flow-timeline {
+            position: relative;
+            margin: var(--space-2xl) 0;
+        }
+
+        .flow-item {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: var(--space-xl);
+            padding: var(--space-lg) 0;
+            border-bottom: 1px solid var(--color-border-light);
+            align-items: start;
+        }
+
+        .flow-item:last-child {
+            border-bottom: none;
+        }
+
+        .flow-time {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            padding-top: var(--space-xs);
+        }
+
+        .flow-content h3 {
+            font-size: 1.15rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        .flow-content p {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .flow-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: white;
+            padding: 2px var(--space-sm);
+            border-radius: var(--radius-sm);
+            margin-left: var(--space-sm);
+            vertical-align: middle;
+        }
+
+        .flow-tag.lecture { background: var(--color-primary); }
+        .flow-tag.breakout { background: var(--color-accent); }
+        .flow-tag.exercise { background: #27ae60; }
+
+        /* Breakout cards */
+        .breakouts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--space-xl);
+            margin: var(--space-2xl) 0;
+        }
+
+        .breakout-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+            border-top: 4px solid var(--color-primary-dark);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .breakout-card:nth-child(1) { border-top-color: #2d5a8a; }
+        .breakout-card:nth-child(2) { border-top-color: var(--color-accent); }
+
+        .breakout-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .breakout-header {
+            background: var(--color-bg-alt);
+            padding: var(--space-lg);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .breakout-number {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: white;
+            background: var(--color-primary-dark);
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius-sm);
+            margin-bottom: var(--space-sm);
+        }
+
+        .breakout-card h3 {
+            margin: 0 0 var(--space-sm) 0;
+            font-size: 1.35rem;
+        }
+
+        .breakout-duration {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            margin: 0;
+        }
+
+        .breakout-content {
+            padding: var(--space-xl);
+        }
+
+        .breakout-content p {
+            margin: 0 0 var(--space-md) 0;
+            color: var(--color-text-light);
+        }
+
+        /* Artifacts */
+        .artifacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-xl) 0;
+        }
+
+        .artifact-item {
+            background: white;
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--color-accent);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .artifact-item strong {
+            display: block;
+            color: var(--color-primary-dark);
+            margin-bottom: var(--space-sm);
+            font-family: var(--font-serif);
+        }
+
+        .artifact-item p {
+            margin: 0;
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Section anchor */
+        .section-anchor {
+            display: block;
+            position: relative;
+            top: -70px;
+            visibility: hidden;
+        }
+
+        @media (max-width: 900px) {
+            .session-hero h1 { font-size: 2rem; }
+            .session-hero-meta { flex-direction: column; align-items: flex-start; gap: var(--space-md); }
+            .flow-item { grid-template-columns: 1fr; gap: var(--space-sm); }
+            .breakouts-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Research Methodology</a>
+            <ul class="nav-links">
+                <li><a href="index.html#overview">Overview</a></li>
+                <li class="nav-dropdown"><a href="session1.html">Session 1</a><ul class="nav-dropdown-menu"><li><a href="breakouts/01_from_needs.html">Breakout 1: From Needs</a></li><li><a href="breakouts/02_hypothesis_autopsy.html">Breakout 2: Scope &amp; MVP</a></li><li><a href="breakouts/03_evaluation_swap.html">Breakout 3: Evaluation Design</a></li></ul></li>
+                <li><a href="session2.html">Session 2</a></li>
+                <li><a href="session3.html">Session 3</a></li>
+                <li><a href="resources.html">Resources</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="session-hero">
+        <div class="session-hero-content">
+            <span class="session-hero-label">Session 1 of 3</span>
+            <h1>Problem Framing & Hypotheses</h1>
+            <p class="session-hero-subtitle">We learn to define research problems grounded in real needs, and to formulate explicit, falsifiable hypotheses before any experimentation.</p>
+            <div class="session-hero-meta">
+                <div class="meta-item">
+                    <strong>Duration:</strong> 3 hours (4 academic hours)
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Resources -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Session Resources</h2>
+
+                <div class="materials-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                    <div class="material-card">
+                        <h4>Slides</h4>
+                        <p>Session 1 slide deck.</p>
+                        <a href="research_methodology_intro.pdf" class="material-link" target="_blank">Download PDF &rarr;</a>
+                    </div>
+                    <div class="material-card">
+                        <h4>Resources &amp; Templates</h4>
+                        <p>Readings, datasets, breakout templates, and GitHub Classroom links &mdash; all in one place.</p>
+                        <a href="resources.html" class="material-link">Go to Resources &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Breakout Activities -->
+        <section class="section section-alt">
+            <div class="container">
+                <h2 class="section-title">Breakout Sessions</h2>
+
+                <div style="max-width: 600px; margin: 0 auto var(--space-xl);">
+                    <svg viewBox="0 0 600 80" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto;">
+                        <!-- Boxes -->
+                        <rect x="20" y="20" width="140" height="44" rx="8" fill="var(--color-primary)" />
+                        <text x="90" y="47" text-anchor="middle" fill="white" font-family="Inter, sans-serif" font-size="14" font-weight="600">B1 Questions</text>
+
+                        <rect x="230" y="20" width="140" height="44" rx="8" fill="var(--color-primary)" />
+                        <text x="300" y="47" text-anchor="middle" fill="white" font-family="Inter, sans-serif" font-size="14" font-weight="600">B2 Scope &amp; SOTA</text>
+
+                        <rect x="440" y="20" width="140" height="44" rx="8" fill="var(--color-primary)" />
+                        <text x="510" y="47" text-anchor="middle" fill="white" font-family="Inter, sans-serif" font-size="14" font-weight="600">B3 Evaluation</text>
+
+                        <!-- Forward arrows -->
+                        <line x1="160" y1="42" x2="225" y2="42" stroke="var(--color-primary)" stroke-width="2" />
+                        <polygon points="225,37 235,42 225,47" fill="var(--color-primary)" />
+
+                        <line x1="370" y1="42" x2="435" y2="42" stroke="var(--color-primary)" stroke-width="2" />
+                        <polygon points="435,37 445,42 435,47" fill="var(--color-primary)" />
+
+                        <!-- Loop-back arrow (curved, below) -->
+                        <path d="M 510 64 Q 510 78, 480 78 L 120 78 Q 90 78, 90 64" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-dasharray="6,3" />
+                        <polygon points="86,68 90,56 94,68" fill="var(--color-accent)" />
+                        <text x="300" y="76" text-anchor="middle" fill="var(--color-accent)" font-family="Inter, sans-serif" font-size="11" font-weight="500">iterate</text>
+                    </svg>
+                </div>
+
+                <div class="breakouts-container">
+                    <a href="breakouts/01_from_needs.html" class="breakout-card">
+                        <div class="breakout-header">
+                            <span class="breakout-number">Breakout 1</span>
+                            <h3>Research Questions</h3>
+                            <p class="breakout-duration">From needs to research questions &amp; project names</p>
+                        </div>
+                        <div class="breakout-content">
+                            <p>Four stakeholders, same data, same technique. Each group defines a research project &mdash; the need defines the research, not the technique.</p>
+                            <p style="color: var(--color-primary); font-weight: 600;">Open breakout materials &rarr;</p>
+                        </div>
+                    </a>
+
+                    <a href="breakouts/01_scope.html" class="breakout-card">
+                        <div class="breakout-header">
+                            <span class="breakout-number">Breakout 2</span>
+                            <h3>Scoping, Reducing &amp; SOTA</h3>
+                            <p class="breakout-duration">Scope the problem down and find similar problems</p>
+                        </div>
+                        <div class="breakout-content">
+                            <p>Take a broad research problem and make hard choices: what's in, what's out, what assumptions make it tractable. Then ask: what is the state of the art? What are similar problems? Is our problem new, or can we map it to known problems?</p>
+                            <p style="color: var(--color-primary); font-weight: 600;">Open breakout materials &rarr;</p>
+                        </div>
+                    </a>
+
+                    <a href="breakouts/03_evaluation_swap.html" class="breakout-card">
+                        <div class="breakout-header">
+                            <span class="breakout-number">Breakout 3</span>
+                            <h3>Evaluation Design</h3>
+                            <p class="breakout-duration">How would you know if you succeeded?</p>
+                        </div>
+                        <div class="breakout-content">
+                            <p>Design a complete evaluation plan: what metric, what ground truth, what baselines, and what you'll report.</p>
+                            <p style="color: var(--color-primary); font-weight: 600;">Open breakout materials &rarr;</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Research Methodology</p>
+            <p class="footer-sub">University of Trento &middot; PhD Program in Computer Science</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -59,20 +59,9 @@ No deep ML knowledge assumed—just enough shared vocabulary to engage with the 
 
 #### Structure & hands-on
 
-**Individual thinking** (10 min)
-- Students write what *they think* conversational clustering means as a research problem.
+→ **Breakout 1: "From Needs to Research Questions"** (30 min) — see `sessions/breakouts/01_from_needs.md`
 
-**Breakout groups** (20 min)
-- Groups are assigned different stakeholder lenses (e.g., support operations, product insights, ML research).
-- Each group defines:
-  - the problem being addressed
-  - the decision the research would support
-  - what "success" would mean
-
-**Report & synthesis** (15 min)
-- Groups report back.
-- Instructor highlights incompatibilities and ambiguities.
-- Explicit discussion of task–problem slippage.
+Groups meet different stakeholders (Support Ops, Product, Risk, ML Research) who all have the same data but different real-world needs. Each formulates a research question grounded in their stakeholder's problem. The collision: 4 incompatible research questions from the same technique. Teaches problem ≠ task.
 
 <!-- NEW: Artifact investigation -->
 #### Artifact investigation (15 min)
@@ -109,18 +98,9 @@ Students learn that clustering always encodes **assumptions and hypotheses**, ev
 - Statement posed to the class:
   > "Clustering is exploratory, so hypotheses don't apply."
 
-**Breakout groups** (25 min)
-- Given a short (fictional or real) conversational clustering paper/abstract.
-- Groups identify:
-  - implicit hypotheses
-  - post-hoc claims
-  - unfalsifiable statements
+→ **Breakout 2: "Hypothesis Autopsy"** (28 min) — see `sessions/breakouts/02_hypothesis_autopsy.md`
 
-**Report & synthesis** (20 min)
-- Instructor distinguishes:
-  - hypotheses vs intuitions
-  - claims vs observations
-  - legitimate vs illegitimate conclusions
+Groups analyze a flawed ClusterNet abstract through forensic lenses: Prosecutor, Defense Attorney, Reviewer, Author. The gap between prosecution and defense is where bad methodology lives.
 
 <!-- NEW: Expanded falsification exercise -->
 #### Falsification exercise (25 min)
@@ -217,11 +197,9 @@ Extrinsic metrics are:
 - Dependent on confounders
 - But they're what actually matters
 
-#### Breakout exercise (15 min)
-For conversational clustering, design:
-1. An intrinsic evaluation (what metric? what does it assume?)
-2. An extrinsic evaluation (what downstream task? what would you measure?)
-3. How would the results differ? What would each tell you?
+→ **Breakout 3: "Evaluation Swap"** (30 min) — see `sessions/breakouts/03_evaluation_swap.md`
+
+Groups design an evaluation plan, then swap with a partner group who tries to break it by finding a trivially simple system that would "pass" the evaluation. Teaches adversarial thinking about evaluation design.
 
 ---
 
@@ -266,6 +244,10 @@ For conversational clustering:
 - Single-cluster (everything in one group)
 - K-means on simple features (bag of words, TF-IDF)
 - Previous published method (fairly implemented)
+
+→ **Breakout 4: "The Baseline Auction"** (20 min) — see `sessions/breakouts/04_the_baseline_auction.md`
+
+Groups act as reviewers proposing the one missing baseline that would most threaten a paper's claims. Reveal: off-the-shelf Sentence-BERT + K-means beats the paper's "novel" method. A single well-chosen baseline demolishes the contribution.
 
 #### Ablations and failure cases
 
@@ -321,26 +303,9 @@ Conversational clustering revisited:
 
 #### Structure & hands-on
 
-**Thought experiment** (10 min)
-- Instructor poses:
-  > "We tried 50 clustering configurations and reported the best one. Our method achieves state-of-the-art performance."
-- Class discussion: What's wrong with this?
+→ **Breakout 5: "The Replication Crisis"** (30 min) — see `sessions/breakouts/05_the_replication_crisis.md`
 
-**Breakout groups** (25 min)
-- Groups enumerate all choices that could change outcomes:
-  - embeddings (which model? which layer? how to pool?)
-  - distance metrics (cosine, euclidean, learned?)
-  - clustering algorithms (k-means, hierarchical, DBSCAN?)
-  - preprocessing (lowercase? remove stopwords? truncate?)
-  - number of clusters (fixed? selected how?)
-  - sampling (which conversations? how many?)
-  - random seeds
-  - hyperparameters (for every component)
-
-**Report & synthesis** (20 min)
-- Instructor builds a full **choice tree** on the board
-- Back-of-envelope: if each choice has 3 options, how many configurations exist?
-- Discussion of where uncertainty enters and accumulates
+Groups make 6 binary design choices for a clustering experiment, then see the full 64-configuration results table. The best scores 0.66, the mean is 0.54 ± 0.05. Students experience the multiple comparisons problem first-hand: their "winning" configuration was one of 64, and cherry-picking inflates results by +22%.
 
 <!-- NEW: Expanded uncertainty quantification -->
 #### What to do about it (20 min)
@@ -393,17 +358,9 @@ Each student produces a **1-page research design** covering:
 
 ### Part C: Peer Review and Responsibility (~75 min)
 
-#### Student presentations (45 min)
-- Each student (or group) presents:
-  - Full research project design (5 min)
-  - Self-identified weakest methodological point
+→ **Breakout 6: "Peer Review Poker"** (30 min) — see `sessions/breakouts/06_peer_review_poker.md`
 
-#### Peer review (20 min)
-- Structured rubric focusing on:
-  - Problem clarity: Is it scoped? Is it a research question or an engineering task?
-  - Hypothesis discipline: Are hypotheses explicit and falsifiable?
-  - Evaluation credibility: Does the evaluation actually test the hypotheses?
-  - Awareness of uncertainty: Are limitations acknowledged?
+Presentations run in parallel within groups of 4 (3 min each). Reviewers play flaw cards (via sticky notes) against each presentation — 8 flaw types covering problem clarity, hypothesis discipline, evaluation credibility, and uncertainty awareness. Confirmed weaknesses (2+ reviewers same flaw) require a response from the presenter. Instructor polls the full class afterward to aggregate which flaws were most common.
 
 <!-- NEW: Expanded responsibility discussion -->
 #### From Experiment to Knowledge (10 min)

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 3: Student Presentations — Research Methodology</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        .session-hero {
+            background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 50%, var(--color-primary-light) 100%);
+            color: white;
+            padding: calc(var(--space-4xl) + 70px) 0 var(--space-3xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .session-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(201, 85, 61, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .session-hero-content {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 var(--space-xl);
+            position: relative;
+            z-index: 1;
+        }
+
+        .session-hero h1 {
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: var(--space-md);
+            line-height: 1.15;
+        }
+
+        .session-hero-label {
+            display: inline-block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-accent-light);
+            margin-bottom: var(--space-md);
+            padding: var(--space-sm) var(--space-md);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+        }
+
+        .session-hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            line-height: 1.7;
+            margin-bottom: var(--space-lg);
+        }
+
+        .session-hero-meta {
+            display: flex;
+            gap: var(--space-xl);
+            align-items: center;
+            margin-top: var(--space-lg);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: 1.05rem;
+            opacity: 0.95;
+        }
+
+        .meta-item strong {
+            color: var(--color-accent-light);
+        }
+
+        /* Slide format */
+        .slide-list {
+            list-style: none;
+            padding: 0;
+            margin: var(--space-xl) 0;
+            counter-reset: slide-counter;
+        }
+
+        .slide-list li {
+            counter-increment: slide-counter;
+            display: flex;
+            gap: var(--space-lg);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-md);
+            background: white;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--color-primary);
+            align-items: flex-start;
+        }
+
+        .slide-list li::before {
+            content: counter(slide-counter);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .slide-content strong {
+            display: block;
+            color: var(--color-primary-dark);
+            margin-bottom: var(--space-xs);
+            font-size: 1.05rem;
+        }
+
+        .slide-content p {
+            margin: 0;
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Format box */
+        .format-box {
+            background: var(--color-bg-alt);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl) var(--space-2xl);
+            margin: var(--space-xl) 0;
+        }
+
+        .format-box h3 {
+            font-size: 1rem;
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-md);
+        }
+
+        .format-box ul {
+            padding-left: var(--space-lg);
+            margin: 0;
+        }
+
+        .format-box li {
+            padding: var(--space-xs) 0;
+            font-size: 0.95rem;
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 900px) {
+            .session-hero h1 { font-size: 2rem; }
+            .session-hero-meta { flex-direction: column; align-items: flex-start; gap: var(--space-md); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Research Methodology</a>
+            <ul class="nav-links">
+                <li><a href="index.html#overview">Overview</a></li>
+                <li class="nav-dropdown"><a href="session1.html">Session 1</a><ul class="nav-dropdown-menu"><li><a href="breakouts/01_from_needs.html">Breakout 1: From Needs</a></li><li><a href="breakouts/02_hypothesis_autopsy.html">Breakout 2: Scope &amp; MVP</a></li><li><a href="breakouts/03_evaluation_swap.html">Breakout 3: Evaluation Design</a></li></ul></li>
+                <li><a href="session2.html">Session 2</a></li>
+                <li><a href="session3.html">Session 3</a></li>
+                <li><a href="resources.html">Resources</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="session-hero">
+        <div class="session-hero-content">
+            <span class="session-hero-label">Session 3 of 3</span>
+            <h1>Student Presentations</h1>
+            <p class="session-hero-subtitle">Apply the course methodology to your own research. Defend your research design in front of peers.</p>
+            <div class="session-hero-meta">
+                <div class="meta-item">
+                    <strong>Duration:</strong> 3h30mins (4 academic hours)
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Resources -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Session Resources</h2>
+
+                <div class="materials-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                    <div class="material-card">
+                        <h4>Slides</h4>
+                        <p>Session 3 slide deck. Link will be added after class.</p>
+                        <span class="material-link" style="opacity: 0.5;">Coming soon</span>
+                    </div>
+                    <div class="material-card">
+                        <h4>Slide Submission</h4>
+                        <p>Submit your 5-slide deck (with speaker notes) via GitHub Classroom before the session.</p>
+                        <span class="material-link" style="opacity: 0.5;">Link coming soon</span>
+                    </div>
+                    <div class="material-card">
+                        <h4>Peer Review Form</h4>
+                        <p>Review form for assigned peer presentations.</p>
+                        <span class="material-link" style="opacity: 0.5;">Link coming soon</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Presentation Format -->
+        <section class="section section-alt">
+            <div class="container">
+                <h2 class="section-title">5-Slide Presentation</h2>
+                <p style="color: var(--color-text-light); margin-bottom: var(--space-md); max-width: 700px;">
+                    Apply the course methodology to your own research (or a topic of your choice). Each slide has a clear purpose.
+                </p>
+
+                <ol class="slide-list">
+                    <li>
+                        <div class="slide-content">
+                            <strong>Problem &amp; Research Questions</strong>
+                            <p>What problem are you solving and why does it matter? Who cares?</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="slide-content">
+                            <strong>Assumptions &amp; Scope</strong>
+                            <p>What are you NOT addressing? What are you taking for granted?</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="slide-content">
+                            <strong>State of the Art &amp; Related Problems</strong>
+                            <p>What classes of problems are similar to yours? What can you learn from how they were solved?</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="slide-content">
+                            <strong>Data, Experiments &amp; Definition of Done</strong>
+                            <p>Where does data come from? What concrete experiments will you run? What would success look like?</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="slide-content">
+                            <strong>Next Steps, Blockers &amp; Risks</strong>
+                            <p>What you'll do next, what could go wrong, what you don't know yet.</p>
+                        </div>
+                    </li>
+                </ol>
+
+                <div class="format-box">
+                    <h3>Format</h3>
+                    <ul>
+                        <li>All students submit <strong>5 slides with speaker notes</strong> via GitHub Classroom before the session</li>
+                        <li>Selected students present live in class</li>
+                        <li>Peer review: each student reviews ~4 assigned peers' slides</li>
+                        <li>"I don't know yet" is a valid, honest answer</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Research Methodology</p>
+            <p class="footer-sub">University of Trento &middot; PhD Program in Computer Science</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

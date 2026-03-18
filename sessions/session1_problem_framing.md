@@ -168,20 +168,12 @@ When refining a problem statement, ensure you can answer:
 
 ### Structure & Hands-On
 
-**Individual thinking** (10 min)
-- Students write what *they think* conversational clustering means as a research problem.
+→ **Run Breakout 1: "From Needs to Research Questions"** (30 min)
+See `breakouts/01_from_needs.md` for full materials and facilitation guide.
 
-**Breakout groups** (20 min)
-- Groups are assigned different stakeholder lenses (e.g., support operations, product insights, ML research).
-- Each group defines:
-  - the problem being addressed
-  - the decision the research would support
-  - what "success" would mean
+Groups meet different stakeholders (Support Ops, Product, Risk, ML Research) who all have the same data but different real-world needs. Each group formulates a research question grounded in their stakeholder's problem. The collision: 4 incompatible research questions from the same data and technique. Teaches: problem ≠ task ≠ benchmark ≠ dataset.
 
-**Report & synthesis** (15 min)
-- Groups report back.
-- Instructor highlights incompatibilities and ambiguities.
-- Explicit discussion of task–problem slippage.
+With 65 students: 4 groups per stakeholder, consolidation round to elect spokespersons, 4 presentations not 16.
 
 ---
 
@@ -244,18 +236,12 @@ Students learn that clustering always encodes **assumptions and hypotheses**, ev
 - Statement posed to the class:
   > "Clustering is exploratory, so hypotheses don't apply."
 
-**Breakout groups** (25 min)
-- Given a short (fictional or real) conversational clustering paper/abstract.
-- Groups identify:
-  - implicit hypotheses
-  - post-hoc claims
-  - unfalsifiable statements
+→ **Run Breakout 2: "Hypothesis Autopsy"** (28 min)
+See `breakouts/02_hypothesis_autopsy.md` for full materials and facilitation guide.
 
-**Report & synthesis** (20 min)
-- Instructor distinguishes:
-  - hypotheses vs intuitions
-  - claims vs observations
-  - legitimate vs illegitimate conclusions
+Groups analyze the same flawed ClusterNet abstract through different forensic lenses: Prosecutor (find unsupported claims), Defense Attorney (steel-man the paper), Reviewer (write a structured review), Author (plan a revision). The gap between prosecution and defense is where bad methodology lives.
+
+With 65 students: 4 groups per forensic role, consolidation round, 4 spokesperson presentations.
 
 ---
 

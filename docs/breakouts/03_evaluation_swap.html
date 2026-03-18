@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breakout 3: Evaluation Design — Research Methodology</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/breakout.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Breakout 3 specific styles */
+        .breakout-hero {
+            background: linear-gradient(135deg, #1a3a2e 0%, #2d6a4f 50%, #40916c 100%);
+        }
+
+        .eval-form {
+            background: white;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-2xl);
+            margin: var(--space-xl) 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        .eval-form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-xl);
+            padding-bottom: var(--space-md);
+            border-bottom: 2px solid var(--color-border-light);
+        }
+
+        .eval-form-title {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-primary-dark);
+        }
+
+        .eval-form-group {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+        }
+
+        .eval-section {
+            margin-bottom: var(--space-2xl);
+            padding-bottom: var(--space-xl);
+            border-bottom: 1px solid var(--color-border-light);
+        }
+
+        .eval-section:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .eval-section-number {
+            display: inline-block;
+            width: 2em;
+            height: 2em;
+            line-height: 2em;
+            text-align: center;
+            background: var(--color-primary);
+            color: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border-radius: 50%;
+            margin-right: var(--space-sm);
+        }
+
+        .eval-section-number.metrics { background: #2d6a4f; }
+        .eval-section-number.workflow { background: #1a5276; }
+        .eval-section-number.reporting { background: #6c3483; }
+
+        .eval-section h3 {
+            display: inline;
+            font-size: 1.15rem;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            color: var(--color-primary-dark);
+        }
+
+        .eval-field {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: var(--space-sm) var(--space-lg);
+            margin: var(--space-md) 0;
+            align-items: start;
+        }
+
+        .eval-field-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--color-primary-dark);
+            padding-top: var(--space-xs);
+        }
+
+        .eval-field-input {
+            border-bottom: 1px dashed var(--color-border);
+            min-height: 1.8em;
+            color: var(--color-text-muted);
+            font-style: italic;
+            font-size: 0.9rem;
+            padding: var(--space-xs) 0;
+        }
+
+        .eval-field-input.tall {
+            min-height: 3em;
+        }
+
+        .baselines-grid {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            gap: var(--space-xs) var(--space-lg);
+            margin: var(--space-md) 0;
+            font-size: 0.9rem;
+        }
+
+        .baselines-grid .header {
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-muted);
+            padding-bottom: var(--space-xs);
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .baselines-grid .cell {
+            border-bottom: 1px dashed var(--color-border);
+            min-height: 1.8em;
+            padding: var(--space-xs) 0;
+        }
+
+        .results-table-preview {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--space-md) 0;
+            font-size: 0.9rem;
+        }
+
+        .results-table-preview th {
+            background: var(--color-bg-alt);
+            padding: var(--space-sm) var(--space-md);
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-muted);
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .results-table-preview td {
+            padding: var(--space-sm) var(--space-md);
+            border-bottom: 1px dashed var(--color-border);
+            min-height: 1.8em;
+            color: var(--color-text-muted);
+            font-style: italic;
+        }
+
+        /* Attack sheet */
+        .attack-sheet {
+            background: #fdf2f2;
+            border: 2px solid #e74c3c;
+            border-radius: var(--radius-lg);
+            padding: var(--space-2xl);
+            margin: var(--space-xl) 0;
+        }
+
+        .attack-sheet-header {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #c0392b;
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 2px solid #e6b0aa;
+        }
+
+        .attack-mission {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: var(--space-xl);
+            line-height: 1.6;
+        }
+
+        .attack-field {
+            margin: var(--space-md) 0;
+        }
+
+        .attack-field-label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #c0392b;
+            margin-bottom: var(--space-xs);
+        }
+
+        .attack-field-input {
+            border-bottom: 1px dashed #e6b0aa;
+            min-height: 1.8em;
+            color: var(--color-text-muted);
+            font-style: italic;
+            font-size: 0.9rem;
+            padding: var(--space-xs) 0;
+        }
+
+        .attack-field-input.tall {
+            min-height: 3em;
+        }
+
+        .attack-bonus {
+            margin-top: var(--space-xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid #e6b0aa;
+        }
+
+        .attack-bonus h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #c0392b;
+            margin-bottom: var(--space-md);
+        }
+
+        /* Exploit examples table */
+        .exploit-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--space-xl) 0;
+            box-shadow: var(--shadow-md);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .exploit-table thead {
+            background: linear-gradient(135deg, #922b21, #c0392b);
+            color: white;
+        }
+
+        .exploit-table th {
+            padding: var(--space-md) var(--space-lg);
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .exploit-table td {
+            padding: var(--space-md) var(--space-lg);
+            border-bottom: 1px solid var(--color-border-light);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .exploit-table tbody tr:nth-child(even) {
+            background: #fdf2f2;
+        }
+
+        .exploit-table td:first-child {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--color-primary-dark);
+        }
+
+        /* Timer bar */
+        .timer-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            background: var(--color-bg-alt);
+            padding: var(--space-sm) var(--space-lg);
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--color-primary-dark);
+            margin: var(--space-md) 0;
+        }
+
+        .timer-bar .timer-icon {
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 900px) {
+            .eval-field {
+                grid-template-columns: 1fr;
+            }
+            .baselines-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">Research Methodology</a>
+            <ul class="nav-links">
+                <li><a href="../index.html#overview">Overview</a></li>
+                <li class="nav-dropdown"><a href="../session1.html">Session 1</a><ul class="nav-dropdown-menu"><li><a href="01_from_needs.html">Breakout 1: From Needs</a></li><li><a href="02_hypothesis_autopsy.html">Breakout 2: Scope &amp; MVP</a></li><li><a href="03_evaluation_swap.html">Breakout 3: Evaluation Design</a></li></ul></li>
+                <li><a href="../session2.html">Session 2</a></li>
+                <li><a href="../session3.html">Session 3</a></li>
+                <li><a href="../resources.html">Resources</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="breakout-hero">
+        <div class="breakout-hero-content">
+            <span class="breakout-hero-label">Session 2 &middot; Breakout 3</span>
+            <h1>Evaluation Design</h1>
+            <p class="breakout-hero-subtitle">
+                Design a complete evaluation plan: what you'll measure, how you'll run it, and what you'll report.
+            </p>
+            <div class="breakout-hero-meta">
+                <span><strong>20 min</strong> total</span>
+                <span><strong>Pairs of 2</strong></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- SETUP -->
+        <section class="phase" id="setup">
+            <div class="container">
+                <div class="phase-header">
+                    <span class="phase-tag setup">Setup</span>
+                    <h2 class="phase-title">The Brief</h2>
+                    <span class="phase-duration">2 min</span>
+                </div>
+
+                <div class="say-this">
+                    Work in pairs. You and your partner have been funded to study conversational clustering.
+                    Design a complete evaluation plan: what you'll measure, how you'll run the evaluation, and what you'll report.
+                    Be concrete and specific.
+                </div>
+
+                <details class="instructor-notes">
+                    <summary></summary>
+                    <div class="notes-content">
+                        <ul>
+                            <li>Don't explain the three-part structure too much. Let them discover that they need to think about reporting <em>before</em> running experiments.</li>
+                            <li>Students can fill the markdown during the session or polish and push after class &mdash; the in-class thinking is what matters.</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- PHASE 1: DESIGN -->
+        <section class="phase" id="design">
+            <div class="container">
+                <div class="phase-header">
+                    <span class="phase-tag work">Phase 1</span>
+                    <h2 class="phase-title">Design Your Evaluation</h2>
+                    <span class="phase-duration">10 min</span>
+                </div>
+
+                <div class="eval-form">
+                    <div class="eval-form-header">
+                        <span class="eval-form-title">Evaluation Plan</span>
+                        <span class="eval-form-group">Group: _______</span>
+                    </div>
+
+                    <!-- Part 1: Metrics -->
+                    <div class="eval-section">
+                        <span class="eval-section-number metrics">1</span>
+                        <h3>Metrics</h3>
+
+                        <div class="eval-field">
+                            <span class="eval-field-label">Primary metric</span>
+                            <div class="eval-field-input"></div>
+                        </div>
+                        <div class="eval-field">
+                            <span class="eval-field-label">What it measures</span>
+                            <div class="eval-field-input"></div>
+                        </div>
+                        <div class="eval-field">
+                            <span class="eval-field-label">What it does NOT measure</span>
+                            <div class="eval-field-input"></div>
+                        </div>
+                        <div class="eval-field">
+                            <span class="eval-field-label">Why this metric and not alternatives</span>
+                            <div class="eval-field-input tall"></div>
+                        </div>
+                        <div class="eval-field">
+                            <span class="eval-field-label">Secondary metric(s)</span>
+                            <div class="eval-field-input"></div>
+                        </div>
+                        <div class="eval-field">
+                            <span class="eval-field-label">Success criterion</span>
+                            <div class="eval-field-input tall">"We consider our method successful if..."</div>
+                        </div>
+                    </div>
+
+                    <!-- Part 2: Evaluation Workflow -->
+                    <div class="eval-section">
+                        <span class="eval-section-number workflow">2</span>
+                        <h3>Evaluation Workflow</h3>
+
+                        <div class="eval-field">
+                            <span class="eval-field-label">Ground truth source</span>
+                            <div class="eval-field-input"></div>
+                        </div>
+                        <div class="eval-field">
+                            <span class="eval-field-label">Who provides labels</span>
+                            <div class="eval-field-input"></div>
+                        </div>
+                        <div class="eval-field">
+                            <span class="eval-field-label">How many annotators</span>
+                            <div class="eval-field-input"></div>
+                        </div>
+                        <div class="eval-field">
+                            <span class="eval-field-label">When annotators disagree</span>
+                            <div class="eval-field-input"></div>
+                        </div>
+                        <div class="eval-field">
+                            <span class="eval-field-label">Known limitations</span>
+                            <div class="eval-field-input tall"></div>
+                        </div>
+                        <div class="eval-field">
+                            <span class="eval-field-label">Data split strategy</span>
+                            <div class="eval-field-input"></div>
+                        </div>
+                        <div class="eval-field">
+                            <span class="eval-field-label">Leakage prevention</span>
+                            <div class="eval-field-input"></div>
+                        </div>
+
+                        <p style="font-weight: 600; margin-top: var(--space-lg); margin-bottom: var(--space-sm); font-size: 0.95rem;">Baselines (at least 3):</p>
+                        <div class="baselines-grid">
+                            <div class="header">Baseline</div>
+                            <div class="header">What claim does beating it support?</div>
+                            <div class="cell">1.</div>
+                            <div class="cell"></div>
+                            <div class="cell">2.</div>
+                            <div class="cell"></div>
+                            <div class="cell">3.</div>
+                            <div class="cell"></div>
+                        </div>
+
+                        <div class="eval-field">
+                            <span class="eval-field-label">Statistical validation</span>
+                            <div class="eval-field-input">"How will you know the difference isn't noise?"</div>
+                        </div>
+                    </div>
+
+                    <!-- Part 3: Reporting -->
+                    <div class="eval-section">
+                        <span class="eval-section-number reporting">3</span>
+                        <h3>Reporting</h3>
+
+                        <p style="font-weight: 600; margin-bottom: var(--space-sm); font-size: 0.95rem;">Your results table &mdash; what columns will you report?</p>
+                        <table class="results-table-preview">
+                            <thead>
+                                <tr>
+                                    <th>Method</th>
+                                    <th>__________</th>
+                                    <th>__________</th>
+                                    <th>__________</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Baseline 1</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>Baseline 2</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>Ours</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="eval-field">
+                            <span class="eval-field-label">Failure cases to show</span>
+                            <div class="eval-field-input tall"></div>
+                        </div>
+
+                        <p style="font-weight: 600; margin-top: var(--space-lg); margin-bottom: var(--space-sm); font-size: 0.95rem;">Ablations:</p>
+                        <div class="baselines-grid">
+                            <div class="header">Remove...</div>
+                            <div class="header">Shows that...</div>
+                            <div class="cell"></div>
+                            <div class="cell"></div>
+                            <div class="cell"></div>
+                            <div class="cell"></div>
+                        </div>
+
+                        <div class="eval-field">
+                            <span class="eval-field-label">What result means failure</span>
+                            <div class="eval-field-input tall"></div>
+                        </div>
+                        <div class="eval-field">
+                            <span class="eval-field-label">What you will NOT claim</span>
+                            <div class="eval-field-input tall"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nudge questions for instructor -->
+                <div class="nudge-box">
+                    <h3>Push for specificity</h3>
+                    <ul>
+                        <li><strong>Metrics:</strong> "Not 'accuracy' &mdash; accuracy of what prediction, on what data, judged by whom?"</li>
+                        <li><strong>Metrics:</strong> "You say NMI &mdash; NMI between what and what?"</li>
+                        <li><strong>Workflow:</strong> "Which humans? How many? What exact question do you ask them?"</li>
+                        <li><strong>Workflow:</strong> "Your success criterion says 'better than baselines' &mdash; by how much? How will you know it's not noise?"</li>
+                        <li><strong>Reporting:</strong> "If your method loses on one metric but wins on another, what do you report?"</li>
+                        <li><strong>Reporting:</strong> "What would a hostile reviewer want to see that you're not showing?"</li>
+                    </ul>
+                </div>
+
+                <details class="instructor-notes">
+                    <summary></summary>
+                    <div class="notes-content">
+                        <ul>
+                            <li><strong>Common shortcuts:</strong> "We'll use human evaluation" (which humans?), "We'll compare against baselines" (which ones?), "We'll report accuracy" (one column isn't enough).</li>
+                            <li>If groups skip Part 3, nudge them: "If you don't decide what to report before you run experiments, you'll cherry-pick after."</li>
+                            <li>Phase 1 quality determines Phase 2 quality. The three-part structure helps &mdash; it's harder to be vague when you have to fill in specific columns for your results table.</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- DELIVERY -->
+        <section class="phase" id="delivery">
+            <div class="container">
+                <div style="background: white; border: 2px solid var(--color-primary); border-radius: var(--radius-lg); padding: var(--space-2xl); max-width: 700px; margin: 0 auto;">
+                    <h3 style="font-family: var(--font-sans); font-size: 1.1rem; color: var(--color-primary-dark); margin-bottom: var(--space-lg);">Delivery via GitHub Classroom</h3>
+                    <ol style="font-size: 1rem; line-height: 1.8; padding-left: var(--space-lg); margin: 0;">
+                        <li>Accept the assignment on the <a href="../resources.html"><strong>Resources page</strong></a> (GitHub Classroom link). One repo per pair.</li>
+                        <li>Download the templates from <a href="../resources.html#breakout-templates"><strong>Resources &rarr; Breakout Templates</strong></a>:</li>
+                    </ol>
+                    <ul style="font-size: 0.95rem; line-height: 1.8; padding-left: var(--space-2xl); margin: var(--space-sm) 0 0;">
+                        <li><strong>README.md</strong> &mdash; team info, AI usage declaration, mini-presentation</li>
+                        <li><strong>evaluation_plan.md</strong> &mdash; your evaluation plan</li>
+                    </ul>
+                    <p style="font-size: 0.95rem; color: var(--color-text-light); margin: var(--space-lg) 0 0;">Fill them out and push to your repo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BREAKOUT NAV -->
+        <nav class="breakout-nav">
+            <div class="container">
+                <a href="02_hypothesis_autopsy.html">
+                    &larr; Back: Scope &amp; MVP
+                </a>
+                <a href="../session2.html">
+                    Back to Session 2 &rarr;
+                </a>
+            </div>
+        </nav>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Research Methodology &middot; PhD Course &middot; University of Trento</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

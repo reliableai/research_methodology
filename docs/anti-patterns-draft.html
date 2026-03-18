@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Patterns Gallery (Draft) — Research Methodology</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Research Methodology</a>
+            <ul class="nav-links">
+                <li><a href="index.html#overview">Overview</a></li>
+                <li class="nav-dropdown"><a href="session1.html">Session 1</a><ul class="nav-dropdown-menu"><li><a href="breakouts/01_from_needs.html">Breakout 1: From Needs</a></li><li><a href="breakouts/02_hypothesis_autopsy.html">Breakout 2: Scope &amp; MVP</a></li><li><a href="breakouts/03_evaluation_swap.html">Breakout 3: Evaluation Design</a></li></ul></li>
+                <li><a href="session2.html">Session 2</a></li>
+                <li><a href="#">Session 3</a></li>
+                <li><a href="resources.html">Resources</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" style="padding: calc(var(--space-3xl) + 70px) 0 var(--space-2xl);">
+        <div class="hero-content">
+            <h1>Anti-Patterns Gallery</h1>
+            <p class="hero-subtitle" style="max-width: 650px;">
+                Real-world examples of methodological failures. Nothing teaches like seeing mistakes.
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="antipattern-grid">
+                    <div class="antipattern-card">
+                        <span class="antipattern-session">Session 1</span>
+                        <h4>The Unfalsifiable Contribution</h4>
+                        <blockquote>"Our method produces meaningful clusters that reveal underlying structure."</blockquote>
+                        <p class="antipattern-problem">No falsifiable hypothesis. "Meaningful" is subjective. No outcome would show failure.</p>
+                    </div>
+
+                    <div class="antipattern-card">
+                        <span class="antipattern-session">Session 2</span>
+                        <h4>The Kitchen Sink</h4>
+                        <blockquote>"Our model combines 6 components. Ablation: removing one reduces performance by 2%."</blockquote>
+                        <p class="antipattern-problem">Only 1 of 6 components ablated. No isolation of contribution. 2% could be noise.</p>
+                    </div>
+
+                    <div class="antipattern-card">
+                        <span class="antipattern-session">Session 2</span>
+                        <h4>The Convenient Baseline</h4>
+                        <blockquote>"Our approach outperforms TF-IDF (0.42), Word2Vec (0.45). Ours: 0.68"</blockquote>
+                        <p class="antipattern-problem">Only weak/old baselines. No recent methods. No strong pre-trained models.</p>
+                    </div>
+
+                    <div class="antipattern-card">
+                        <span class="antipattern-session">Session 2</span>
+                        <h4>The Implicit Data Leak</h4>
+                        <blockquote>"We processed all conversations, then split into train/test."</blockquote>
+                        <p class="antipattern-problem">Preprocessing fitted on full dataset including test. Performance overestimated.</p>
+                    </div>
+
+                    <div class="antipattern-card">
+                        <span class="antipattern-session">Session 3</span>
+                        <h4>The Precision Theater</h4>
+                        <blockquote>"Our method achieves 0.7834 F1 vs baseline's 0.7812 (p &lt; 0.05)."</blockquote>
+                        <p class="antipattern-problem">4 decimal places but seed variance is &plusmn;0.02. Difference is noise.</p>
+                    </div>
+
+                    <div class="antipattern-card">
+                        <span class="antipattern-session">Session 3</span>
+                        <h4>The Moving Target</h4>
+                        <blockquote>Commit history: accuracy &rarr; F1 &rarr; custom metric &rarr; macro-F1</blockquote>
+                        <p class="antipattern-problem">Metric changed until results looked good. Post-hoc justification for each change.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Research Methodology &middot; PhD Course &middot; University of Trento</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

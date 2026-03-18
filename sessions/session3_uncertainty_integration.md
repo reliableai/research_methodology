@@ -55,26 +55,12 @@ Conversational clustering revisited:
 
 ### Structure & Hands-On
 
-**Thought experiment** (10 min)
-- Instructor poses:
-  > "We tried 50 clustering configurations and reported the best one. Our method achieves state-of-the-art performance."
-- Class discussion: What's wrong with this?
+→ **Run Breakout 5: "The Replication Crisis"** (30 min)
+See `breakouts/05_the_replication_crisis.md` for full materials and facilitation guide.
 
-**Breakout groups** (25 min)
-- Groups enumerate all choices that could change outcomes:
-  - embeddings (which model? which layer? how to pool?)
-  - distance metrics (cosine, euclidean, learned?)
-  - clustering algorithms (k-means, hierarchical, DBSCAN?)
-  - preprocessing (lowercase? remove stopwords? truncate?)
-  - number of clusters (fixed? selected how?)
-  - sampling (which conversations? how many?)
-  - random seeds
-  - hyperparameters (for every component)
+Groups make 6 binary design choices for a clustering experiment, then see the full results table for all 64 possible configurations. The best scores 0.66, the mean is 0.54 ± 0.05. Students experience the multiple comparisons problem first-hand: their "winning" configuration was one of 64, and the gap between cherry-picked and honest reporting is +22%.
 
-**Report & synthesis** (20 min)
-- Instructor builds a full **choice tree** on the board
-- Back-of-envelope: if each choice has 3 options, how many configurations exist?
-- Discussion of where uncertainty enters and accumulates
+With 65 students: poll choices by show of hands ("How many picked OpenAI?"), building a histogram. Project the full results table for the reveal.
 
 ---
 
@@ -325,19 +311,24 @@ ROBUSTNESS CHECKS I COULD RUN:
 
 ## Part C: Peer Review and Responsibility (~75 min)
 
-### Student Presentations (45 min)
+### Student Presentations + Peer Review via "Peer Review Poker" (30 min)
 
-Each student (or group) presents:
-- Full research project design (5 min)
-- Self-identified weakest methodological point
+**With 65 students, presentations run in parallel within groups of 4.** Each student presents their research design (3 min) to their 3 group members, who play the Peer Review Poker game (see `breakouts/06_peer_review_poker.md` for full rules and materials).
 
-### Peer Review (20 min)
+Each presenter receives:
+- Confirmed methodological weaknesses (identified by 2+ reviewers)
+- Specific flaw categories from the 8-card taxonomy
+- Immediate verbal feedback and response opportunity
 
-Structured rubric focusing on:
-- **Problem clarity:** Is it scoped? Is it a research question or an engineering task?
-- **Hypothesis discipline:** Are hypotheses explicit and falsifiable?
-- **Evaluation credibility:** Does the evaluation actually test the hypotheses?
-- **Awareness of uncertainty:** Are limitations acknowledged?
+This replaces sequential full-class presentations (which would take 5+ hours with 65 students) while ensuring every student both presents and reviews.
+
+After the within-group rounds, instructor polls the full class to aggregate which flaws were most common (see Breakout 6 synthesis).
+
+**Peer review criteria** (embedded in the flaw cards):
+- **Problem clarity:** "The Problem Isn't a Problem" card
+- **Hypothesis discipline:** "Unfalsifiable Hypothesis" + "Post-Hoc Rationalization" cards
+- **Evaluation credibility:** "Construct Mismatch" + "Missing Baseline" + "Leaky Evaluation" cards
+- **Awareness of uncertainty:** "Precision Theater" + "Survivorship Bias" cards
 
 ---
 
